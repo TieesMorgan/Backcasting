@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2050 → 2026 Backcasting Action Pathway | Inclusive Learning Companion</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-alt: #eef3f8;
+      --text: #1b2430;
+      --text-muted: #4b5869;
+      --primary: #1d5b79;
+      --primary-dark: #133f54;
+      --accent: #2e7d6b;
+      --warn-bg: #fff8eb;
+      --warn-border: #d9822b;
+      --border: #d4dde6;
+      --focus: #ff9900;
+      --radius: 12px;
+      --font-size-base: 16px;
+      --line-height-base: 1.6;
+      --letter-spacing-base: normal;
+    }
+
+    body.high-contrast {
+      --bg: #000000;
+      --surface: #111111;
+      --surface-alt: #1e1e1e;
+      --text: #ffffff;
+      --text-muted: #e0e0e0;
+      --primary: #66d9ff;
+      --primary-dark: #99e6ff;
+      --accent: #7ae582;
+      --warn-bg: #261a00;
+      --warn-border: #ffcc00;
+      --border: #666666;
+    }
+
+    body.large-text {
+      --font-size-base: 19px;
+    }
+
+    body.relaxed-spacing {
+      --line-height-base: 1.9;
+      --letter-spacing-base: 0.04em;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: var(--font-size-base);
+      line-height: var(--line-height-base);
+      letter-spacing: var(--letter-spacing-base);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    a:focus, button:focus, select:focus {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* UDL Accessibility Toolbar */
+    .udl-bar {
+      background: var(--primary-dark);
+      color: #ffffff;
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    body.high-contrast .udl-bar {
+      background: #1a1a1a;
+      border-bottom: 2px solid #ffffff;
+    }
+
+    .udl-label {
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+    }
+
+    .udl-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .udl-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 6px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .udl-btn[aria-pressed="true"] {
+      background: #ffffff;
+      color: #133f54;
+      border-color: #ffffff;
+    }
+
+    /* Header */
+    header {
+      max-width: 1040px;
+      margin: 2rem auto 1.25rem;
+      padding: 0 1.25rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: var(--surface-alt);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      margin-bottom: 0.6rem;
+    }
+
+    h1 {
+      margin: 0.25rem 0 0.75rem;
+      font-size: 1.9rem;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      max-width: 820px;
+      margin: 0 0 1.25rem;
+    }
+
+    /* Control Panel */
+    .control-panel {
+      max-width: 1040px;
+      margin: 0 auto 1.75rem;
+      padding: 1rem 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .filter-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-right: 0.35rem;
+    }
+
+    .chip {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.35rem 0.8rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    body.high-contrast .chip.active {
+      background: #66d9ff;
+      color: #000000;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .step-btn {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    body.high-contrast .step-btn {
+      background: #7ae582;
+      color: #000000;
+    }
+
+    /* Timeline Container */
+    main {
+      max-width: 1040px;
+      margin: 0 auto 3rem;
+      padding: 0 1.25rem;
+    }
+
+    .direction-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+      border-left: 4px solid var(--primary);
+    }
+
+    .horizon-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.75rem;
+      position: relative;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .horizon-card.highlighted {
+      border: 2px solid var(--accent);
+      box-shadow: 0 4px 16px rgba(46, 125, 107, 0.18);
+    }
+
+    .horizon-dot {
+      position: absolute;
+      left: -2.65rem;
+      top: 1.5rem;
+      width: 1.15rem;
+      height: 1.15rem;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid var(--bg);
+    }
+
+    .horizon-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .year-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      padding: 0.25rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      margin-bottom: 0.35rem;
+    }
+
+    body.high-contrast .year-badge {
+      background: #66d9ff;
+      color: #000000;
+    }
+
+    .horizon-title {
+      margin: 0;
+      font-size: 1.3rem;
+    }
+
+    .card-controls {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .toggle-btn {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toggle-btn.barrier-toggle[aria-expanded="true"] {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+    }
+
+    .plain-summary {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--accent);
+      padding: 0.65rem 0.9rem;
+      border-radius: 6px;
+      margin-bottom: 0.9rem;
+      font-weight: 500;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 0.85rem;
+    }
+
+    .detail-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+    }
+
+    .detail-box h3 {
+      margin: 0 0 0.5rem;
+      font-size: 0.98rem;
+      color: var(--primary);
+    }
+
+    .action-list {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+
+    .action-list li {
+      margin-bottom: 0.45rem;
+    }
+
+    .action-list li.dimmed {
+      opacity: 0.28;
+    }
+
+    .role-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.05rem 0.4rem;
+      margin-right: 0.3rem;
+      color: var(--primary);
+    }
+
+    /* Barrier & Adaptation Drawer */
+    .barrier-panel {
+      margin-top: 1rem;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-left: 5px solid var(--warn-border);
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+    }
+
+    .barrier-panel h4 {
+      margin: 0 0 0.45rem;
+      font-size: 0.98rem;
+    }
+
+    .connector-note {
+      text-align: center;
+      font-weight: 700;
+      color: var(--primary);
+      margin: -0.75rem 0 1rem;
+      font-size: 0.9rem;
+    }
+
+    /* Governance Footer */
+    .adaptive-footer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .adaptive-footer h2 {
+      margin-top: 0;
+      font-size: 1.2rem;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 640px) {
+      .timeline {
+        padding-left: 1.25rem;
+      }
+      .horizon-dot {
+        left: -1.88rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- UDL Accessibility Bar -->
+  <nav class="udl-bar" aria-label="Universal Design for Learning Accessibility Controls">
+    <span class="udl-label">UDL Reading &amp; Sensory Controls:</span>
+    <div class="udl-controls">
+      <button class="udl-btn" id="btn-contrast" aria-pressed="false" onclick="toggleBodyClass('high-contrast', this)">High Contrast</button>
+      <button class="udl-btn" id="btn-text" aria-pressed="false" onclick="toggleBodyClass('large-text', this)">Larger Text</button>
+      <button class="udl-btn" id="btn-spacing" aria-pressed="false" onclick="toggleBodyClass('relaxed-spacing', this)">Relaxed Spacing</button>
+      <button class="udl-btn" id="btn-plain" aria-pressed="true" onclick="togglePlainSummaries(this)">Plain-Language Summaries: ON</button>
+    </div>
+  </nav>
+
+  <header>
+    <span class="eyebrow">Assignment C · Part 5 Interactive Backcasting Model</span>
+    <h1>Backcasting Action Pathway: Inclusive Learning Companion (ILC) &amp; UDL Secondary Studios (2050 → 2026)</h1>
+    <p class="subtitle">
+      Backcasting begins with our preferred <strong>2050</strong> educational future and works backward to identify the policy, pedagogical, cultural, and technological decisions required today. Use the stakeholder filters and barrier toggles below to explore how present-day choices expand future possibilities.
+    </p>
+  </header>
+
+  <!-- Interactive Controls -->
+  <section class="control-panel" aria-label="Roadmap Filters and Step Controls">
+    <div class="filter-group" role="group" aria-label="Filter actions by participant role">
+      <span class="filter-title">Filter by Role:</span>
+      <button class="chip active" data-role="all" onclick="filterRole('all', this)">All Participants</button>
+      <button class="chip" data-role="students" onclick="filterRole('students', this)">Students (Youth)</button>
+      <button class="chip" data-role="educators" onclick="filterRole('educators', this)">Teachers &amp; EAs</button>
+      <button class="chip" data-role="deaf" onclick="filterRole('deaf', this)">Deaf Educators &amp; Interpreters</button>
+      <button class="chip" data-role="policy" onclick="filterRole('policy', this)">Policymakers &amp; Boards</button>
+      <button class="chip" data-role="dev" onclick="filterRole('dev', this)">Developers &amp; Researchers</button>
+    </div>
+    <div class="action-buttons">
+      <button class="step-btn" onclick="stepBackward()">Step Backward (2050 → 2026)</button>
+      <button class="toggle-btn" onclick="toggleAllBarriers()">Toggle All Barriers</button>
+    </div>
+  </section>
+
+  <main>
+    <div class="direction-banner">
+      <span>Direction of Analysis: Working Backward from Preferred Destination (2050) to Present Action (2026)</span>
+      <span id="step-status">Viewing: All Horizons</span>
+    </div>
+
+    <div class="timeline">
+
+      <!-- HORIZON 1: 2050 -->
+      <article class="horizon-card" id="horizon-0">
+        <div class="horizon-dot" aria-hidden="true"></div>
+        <div class="horizon-header">
+          <div>
+            <span class="year-badge">2050 · LONG-TERM PREFERRED FUTURE</span>
+            <h2 class="horizon-title">Holistic UDL Studios &amp; Human-Centered Multimodal Learning</h2>
+          </div>
+          <div class="card-controls">
+            <button class="toggle-btn barrier-toggle" aria-expanded="false" aria-controls="barrier-2050" onclick="toggleDrawer('barrier-2050', this)">
+              What If a Barrier Hits? (Tensions &amp; Safeguards)
+            </button>
+          </div>
+        </div>
+
+        <p class="plain-summary">
+          <strong>Plain-Language Summary:</strong> By 2050, schools replace high-stakes testing and rigid age cohorts with calm, multi-age UDL studios. The open-source <em>Inclusive Learning Companion (ILC)</em> runs on standard screens with strict 25-minute screen caps and 10-second ephemeral data deletion, keeping human teachers, Deaf educators, and peers at the center of learning.
+        </p>
+
+        <div class="details-grid">
+          <div class="detail-box">
+            <h3>Required Conditions Established</h3>
+            <ul class="action-list">
+              <li data-roles="educators students"><span class="role-tag">Studios</span> Multi-age UDL competency studios and authentic multimodal portfolios replace standardized exams.</li>
+              <li data-roles="dev educators"><span class="role-tag">ILC Tech</span> Open-source ILC runs on standard classroom screens and tablets with mandatory 25-minute screen-down transitions.</li>
+              <li data-roles="policy students"><span class="role-tag">Privacy</span> Ephemeral 10-second on-device processing and legal bans on biometric/attention grading protect student dignity.</li>
+              <li data-roles="deaf students educators"><span class="role-tag">Culture</span> Bilingual sign-and-text communication is normalized across hearing and d/DHH peers.</li>
+            </ul>
+          </div>
+
+          <div class="detail-box">
+            <h3>Governance &amp; Flourishing Indicators</h3>
+            <ul class="action-list">
+              <li data-roles="educators"><span class="role-tag">Teachers</span> Educators hold binding override/shutoff authority over all AI and sensor features.</li>
+              <li data-roles="students deaf policy"><span class="role-tag">Youth Voice</span> Youth-led ethics boards and <em>Lundy Influence Tickets</em> govern annual tool audits.</li>
+              <li data-roles="policy"><span class="role-tag">Equity</span> Public equity funding ensures identical access across urban, rural, and under-resourced districts.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="barrier-panel hidden" id="barrier-2050">
+          <h4>Unintended Consequence &amp; Adaptive Response (2050)</h4>
+          <p><strong>Risk:</strong> Governance and participation fatigue from continuous accessibility checks, or over-reliance on AI prompts reducing independent cognitive stamina.</p>
+          <p><strong>Adaptive Safeguard:</strong> Protect paid staffing time for educators and interpreters, streamline youth feedback routines, and preserve daily unassisted, screen-free collaborative studio inquiry.</p>
+        </div>
+      </article>
+
+      <div class="connector-note">▲ Sustained by institutional &amp; pedagogical transformation in 2040 ▲</div>
+
+      <!-- HORIZON 2: 2040 -->
+      <article class="horizon-card" id="horizon-1">
+        <div class="horizon-dot" aria-hidden="true"></div>
+        <div class="horizon-header">
+          <div>
+            <span class="year-badge">2040 · MEDIUM-TERM TRANSFORMATION</span>
+            <h2 class="horizon-title">Institutionalizing UDL Curricula, Assessment Reform &amp; Open Standards</h2>
+          </div>
+          <div class="card-controls">
+            <button class="toggle-btn barrier-toggle" aria-expanded="false" aria-controls="barrier-2040" onclick="toggleDrawer('barrier-2040', this)">
+              What If a Barrier Hits? (Tensions &amp; Safeguards)
+            </button>
+          </div>
+        </div>
+
+        <p class="plain-summary">
+          <strong>Plain-Language Summary:</strong> To make 2050 possible, school systems in 2040 overhaul teacher education, replace standardized exams with multimodal portfolios, enforce open-source procurement rules, and fund joint youth–educator–disability ethics committees.
+        </p>
+
+        <div class="details-grid">
+          <div class="detail-box">
+            <h3>Institutional &amp; Policy Shifts</h3>
+            <ul class="action-list">
+              <li data-roles="policy educators"><span class="role-tag">Policy</span> School boards replace high-stakes standardized tests with multimodal demonstrations of learning.</li>
+              <li data-roles="policy dev"><span class="role-tag">Standards</span> Governments mandate open-source interoperability to eliminate vendor lock-in and high licensing fees.</li>
+              <li data-roles="educators deaf"><span class="role-tag">Teacher Ed</span> Pre-service teacher programs require UDL, critical AI literacy, and foundational sign-language fluency.</li>
+            </ul>
+          </div>
+
+          <div class="detail-box">
+            <h3>Early Indicators of Progress (2035–2040)</h3>
+            <ul class="action-list">
+              <li data-roles="policy"><span class="role-tag">Funding</span> Ring-fenced public equity grants eliminate hardware and broadband gaps in rural and low-income schools.</li>
+              <li data-roles="students deaf policy"><span class="role-tag">Audits</span> Joint youth–educator–disability committees publish annual accessibility and ecological impact reports.</li>
+              <li data-roles="deaf educators"><span class="role-tag">Curriculum</span> Culturally sustaining pedagogy and community funds of knowledge are embedded across subjects.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="barrier-panel hidden" id="barrier-2040">
+          <h4>Anticipated Barrier &amp; Counter-Action (2040)</h4>
+          <p><strong>Risk:</strong> Political pushback over funding smaller class sizes, retaining specialized interpreters/EAs, and moving away from standardized test metrics.</p>
+          <p><strong>Adaptive Safeguard:</strong> Mobilize coalitions of parents, disability advocacy organizations, and researchers using longitudinal evidence of improved student belonging, communication agency, and teacher retention.</p>
+        </div>
+      </article>
+
+      <div class="connector-note">▲ Enabled by scaling validated pilots &amp; privacy guardrails in 2030–2035 ▲</div>
+
+      <!-- HORIZON 3: 2030–2035 -->
+      <article class="horizon-card" id="horizon-2">
+        <div class="horizon-dot" aria-hidden="true"></div>
+        <div class="horizon-header">
+          <div>
+            <span class="year-badge">2030–2035 · NEAR-TO-MEDIUM-TERM EXPANSION</span>
+            <h2 class="horizon-title">Scaled Secondary Pilots, Youth Co-Design &amp; Biometric Guardrails</h2>
+          </div>
+          <div class="card-controls">
+            <button class="toggle-btn barrier-toggle" aria-expanded="false" aria-controls="barrier-2030" onclick="toggleDrawer('barrier-2030', this)">
+              What If a Barrier Hits? (Tensions &amp; Safeguards)
+            </button>
+          </div>
+        </div>
+
+        <p class="plain-summary">
+          <strong>Plain-Language Summary:</strong> Between 2030 and 2035, secondary schools pilot the ILC across diverse districts using existing tablets and front-of-room displays. Teenagers and Deaf educators co-design onboarding sliders while strict privacy laws block covert camera or brainwave tracking.
+        </p>
+
+        <div class="details-grid">
+          <div class="detail-box">
+            <h3>Pilot Implementation &amp; Co-Design</h3>
+            <ul class="action-list">
+              <li data-roles="educators dev"><span class="role-tag">Pilots</span> Secondary schools pilot dual-screen ILC studios across urban, rural, and under-resourced districts.</li>
+              <li data-roles="students deaf dev"><span class="role-tag">Co-Design</span> d/DHH and neurodivergent teenagers co-design granular onboarding toggles and <em>Lundy Influence Tickets</em>.</li>
+              <li data-roles="deaf dev researchers"><span class="role-tag">Datasets</span> Deaf educators and linguists validate regional sign-language recognition datasets to prevent translation bias.</li>
+            </ul>
+          </div>
+
+          <div class="detail-box">
+            <h3>Safeguards &amp; Progress Indicators (2030–2035)</h3>
+            <ul class="action-list">
+              <li data-roles="policy dev"><span class="role-tag">Guardrails</span> Non-recording camera defaults and pediatric neural privacy rules become mandatory before district scaling.</li>
+              <li data-roles="students educators"><span class="role-tag">Indicators</span> Reduced stigma around using assistive tools and active sign-language learning among hearing peers.</li>
+              <li data-roles="educators"><span class="role-tag">PD</span> Paid professional learning communities train teachers and EAs in human-led shutoff and UDL routines.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="barrier-panel hidden" id="barrier-2030">
+          <h4>Anticipated Barrier &amp; Counter-Action (2030–2035)</h4>
+          <p><strong>Risk:</strong> Commercial EdTech vendors push proprietary, high-cost hardware (such as humanoid robots or surveillance dashboards) as quick fixes for teacher shortages.</p>
+          <p><strong>Adaptive Safeguard:</strong> Enforce pre-deployment accessibility and ethics vetting that disqualifies closed-source, surveillance-based tools and prioritizes lightweight software on existing classroom devices.</p>
+        </div>
+      </article>
+
+      <div class="connector-note">▲ Initiated by immediate present-day actions in 2026 ▲</div>
+
+      <!-- HORIZON 4: 2026 -->
+      <article class="horizon-card" id="horizon-3">
+        <div class="horizon-dot" aria-hidden="true"></div>
+        <div class="horizon-header">
+          <div>
+            <span class="year-badge">2026 · PRESENT FOUNDATION BUILDING</span>
+            <h2 class="horizon-title">Immediate Actions: Community Consultation, Privacy Charters &amp; Prototyping</h2>
+          </div>
+          <div class="card-controls">
+            <button class="toggle-btn barrier-toggle" aria-expanded="false" aria-controls="barrier-2026" onclick="toggleDrawer('barrier-2026', this)">
+              What If a Barrier Hits? (Tensions &amp; Safeguards)
+            </button>
+          </div>
+        </div>
+
+        <p class="plain-summary">
+          <strong>Plain-Language Summary:</strong> Starting today in 2026, educators, youth, families, and policymakers lay the groundwork: consulting disabled and Deaf learners first, passing school-board privacy charters against biometric surveillance, building open ILC prototypes, and launching UDL/AI literacy training.
+        </p>
+
+        <div class="details-grid">
+          <div class="detail-box">
+            <h3>Immediate Actions to Begin Now</h3>
+            <ul class="action-list">
+              <li data-roles="students deaf policy"><span class="role-tag">Consultation</span> Convene d/DHH youth, neurodivergent learners, families, and Deaf educators to define communication priorities.</li>
+              <li data-roles="policy"><span class="role-tag">Charters</span> Draft school-board data-privacy charters prohibiting biometric surveillance, attention scoring, and data brokering.</li>
+              <li data-roles="dev researchers students"><span class="role-tag">Prototype</span> Build initial open-source ILC wireframes and interactive mockups centered on UDL and screen-time caps.</li>
+            </ul>
+          </div>
+
+          <div class="detail-box">
+            <h3>Capacity Building &amp; Early Indicators (2026–2030)</h3>
+            <ul class="action-list">
+              <li data-roles="educators researchers"><span class="role-tag">Training</span> Launch UDL and critical AI literacy micro-credentials for teachers and Educational Assistants.</li>
+              <li data-roles="policy researchers"><span class="role-tag">Vetting</span> Establish independent pre-deployment accessibility and equity audits for all new classroom software.</li>
+              <li data-roles="students educators"><span class="role-tag">Indicator</span> Diverse youth and disability advocates hold formal decision-making seats on pilot advisory boards.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="barrier-panel hidden" id="barrier-2026">
+          <h4>Anticipated Barrier &amp; Counter-Action (2026)</h4>
+          <p><strong>Risk:</strong> Deficit-based assumptions frame accessibility as an expensive "extra" rather than a universal design baseline, stalling initial funding.</p>
+          <p><strong>Adaptive Safeguard:</strong> Reallocate existing EdTech procurement budgets away from single-purpose commercial licenses toward open, UDL-aligned prototypes that benefit all learners simultaneously.</p>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Adaptive Pathway Governance Summary -->
+    <section class="adaptive-footer" aria-labelledby="adapt-heading">
+      <h2 id="adapt-heading">How This Pathway Adapts as Conditions Change (2026–2050)</h2>
+      <p>
+        Rather than treating 2050 as a rigid prediction, this backcasting model treats the pathway as a living democratic process:
+      </p>
+      <ul>
+        <li><strong>Annual Equity &amp; Ecological Audits:</strong> School-board ethics committees review energy footprints, hardware repairability, and rural/low-income access annually, scaling back compute-heavy features if ecological or budget constraints tighten.</li>
+        <li><strong>Youth-Led Iterative Revision:</strong> Continuous student feedback via <em>Lundy Influence Tickets</em> triggers rapid interface adjustments whenever a feature creates unintended exclusion or sensory overload.</li>
+        <li><strong>Human-First Fallback Authority:</strong> If any digital tool undermines educator–student relationships or increases workload, schools retain full authority to pause AI modules and redirect funds toward human staffing and non-digital UDL supports.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    let currentStep = -1;
+    let allBarriersOpen = false;
+
+    function toggleBodyClass(className, btn) {
+      const active = document.body.classList.toggle(className);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    }
+
+    function togglePlainSummaries(btn) {
+      const summaries = document.querySelectorAll(".plain-summary");
+      const isPressed = btn.getAttribute("aria-pressed") === "true";
+      const nextState = !isPressed;
+      btn.setAttribute("aria-pressed", nextState ? "true" : "false");
+      btn.textContent = nextState ? "Plain-Language Summaries: ON" : "Plain-Language Summaries: OFF";
+      summaries.forEach(el => el.classList.toggle("hidden", !nextState));
+    }
+
+    function toggleDrawer(id, btn) {
+      const drawer = document.getElementById(id);
+      const isHidden = drawer.classList.toggle("hidden");
+      btn.setAttribute("aria-expanded", !isHidden ? "true" : "false");
+    }
+
+    function toggleAllBarriers() {
+      allBarriersOpen = !allBarriersOpen;
+      document.querySelectorAll(".barrier-panel").forEach(panel => {
+        panel.classList.toggle("hidden", !allBarriersOpen);
+      });
+      document.querySelectorAll(".barrier-toggle").forEach(btn => {
+        btn.setAttribute("aria-expanded", allBarriersOpen ? "true" : "false");
+      });
+    }
+
+    function filterRole(role, clickedChip) {
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      clickedChip.classList.add("active");
+
+      const items = document.querySelectorAll(".action-list li");
+      items.forEach(item => {
+        if (role === "all") {
+          item.classList.remove("dimmed");
+        } else {
+          const roles = (item.getAttribute("data-roles") || "").split(" ");
+          item.classList.toggle("dimmed", !roles.includes(role));
+        }
+      });
+    }
+
+    function stepBackward() {
+      const cards = document.querySelectorAll(".horizon-card");
+      const labels = [
+        "Step 1 of 4: 2050 Preferred Future Destination",
+        "Step 2 of 4: 2040 Institutional Transformation",
+        "Step 3 of 4: 2030–2035 Pilot Expansion & Guardrails",
+        "Step 4 of 4: 2026 Present Foundation Building"
+      ];
+
+      currentStep = (currentStep + 1) % cards.length;
+      cards.forEach((card, idx) => {
+        card.classList.toggle("highlighted", idx === currentStep);
+      });
+
+      document.getElementById("step-status").textContent = labels[currentStep];
+      cards[currentStep].scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  </script>
+</body>
+</html>
